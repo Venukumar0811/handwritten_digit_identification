@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handwritten Digit Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Handwritten Digit Recognition (0–9)</h1>
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if image_path %}
+        <div class="result">
+            <h3>{{ prediction }}</h3>
+            <img src="{{ image_path }}" alt="Uploaded Image">
+        </div>
+        {% elif prediction %}
+        <h3>{{ prediction }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
